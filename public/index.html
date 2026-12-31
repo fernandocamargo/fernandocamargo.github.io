@@ -9,7 +9,7 @@
     <title>Fernando Camargo</title>
     <meta
       name="description"
-      content="Fernando Camargo’s register of writing, projects, experiments and contributions."
+      content="Fernando Camargo's register of writing, projects, experiments and contributions."
     />
     <meta name="color-scheme" content="light" />
     <link rel="canonical" href="https://fernandocamargo.github.io/" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Fernando Camargo" />
     <meta
       property="og:description"
-      content="Fernando Camargo’s register of writing, projects, experiments and contributions."
+      content="Fernando Camargo's register of writing, projects, experiments and contributions."
     />
     <meta property="og:url" content="https://fernandocamargo.github.io/" />
     <meta
@@ -1804,8 +1804,8 @@
       .register footer.end {
         grid-template-columns: minmax(0, 1fr);
       }
-      /* The profiles in the footer: the official logos, unchanged, beside the name. A logo keeps its colour, so the pointer
-   draws a box around it and does not invert it. */
+      /* The profiles in the footer: the official logo files beside the name, 16px high in a 32px target. The pointer
+draws a box around it and does not invert it. */
       .register footer.end:has(.profiles) {
         grid-template-columns: minmax(0, 1fr) auto;
       }
@@ -1822,16 +1822,27 @@
       .profiles a {
         display: grid;
         place-items: center;
-        width: 48px;
-        height: 48px;
+        width: 32px;
+        height: 32px;
         border: 1px solid transparent;
       }
       .profiles a:hover {
         border-color: var(--ink);
         background: none;
       }
+      /* One tone for all (L-2553): any colour turns black and white stays white. The blend then shows the paper through white. */
       .profiles img {
         display: block;
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+        filter: grayscale(1) brightness(0.53) contrast(20);
+        mix-blend-mode: multiply;
+      }
+      /* LinkedIn's file has a registered mark beside the square. The crop keeps the square the size of the others. */
+      .profiles img[src$="linkedin.png"] {
+        object-fit: cover;
+        object-position: left;
       }
       @media (max-width: 700px) {
         .register footer.end:has(.profiles) {
@@ -1866,9 +1877,9 @@
         }
       }
 
-      /* With a second address, the sheet number and the addresses each take a full row on a phone. */
+      /* On a phone the sheet number and the address each take a full row, so the name stays on one line. */
       @media (max-width: 700px) {
-        .register .title-block:has(a + a) > :nth-child(n + 3) {
+        .register .title-block > :nth-child(n + 3) {
           grid-column: 1 / -1;
           border-right: 0;
         }
@@ -1932,14 +1943,6 @@
             href="https://github.com/fernandocamargo"
             >github.com/fernandocamargo</a
           >
-          ·
-          <a
-            target="_blank"
-            rel="me noopener noreferrer"
-            aria-describedby="new-tab-note"
-            href="https://mastodon.social/@deusmorto"
-            >mastodon.social/@deusmorto</a
-          >
         </div>
       </header>
       <main id="top" tabindex="-1">
@@ -1947,13 +1950,13 @@
           <div class="band lead-in">
             <h1 class="display" id="title">Fernando Camargo</h1>
             <p class="byline">
-              Most of what I’ve built carries
+              Most of what I've built carries
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-describedby="new-tab-note"
                 href="https://www.copyright.gov/circs/circ30.pdf"
-                >other companies’ names</a
+                >other companies' names</a
               >. This page is
               <a
                 target="_blank"
@@ -1993,13 +1996,13 @@
                 aria-describedby="new-tab-note"
                 href="https://digitallibrary.hsp.org/index.php/Detail/objects/9792"
                 >the next person ships it better than I did</a
-              >, without paying for the lesson. That’s why frameworks exist:
+              >, without paying for the lesson. That's why frameworks exist:
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-describedby="new-tab-note"
                 href="https://www.gutenberg.org/ebooks/41568"
-                >one person’s dead ends become everyone’s shortcut</a
+                >one person's dead ends become everyone's shortcut</a
               >. Then
               <a
                 target="_blank"
@@ -2066,7 +2069,7 @@
                 aria-describedby="new-tab-note"
                 href="https://www.patternlanguage.com/archive/ieee.html"
                 >pattern</a
-              >. That’s why it works for me on the front end, the back end and
+              >. That's why it works for me on the front end, the back end and
               in
               <a
                 target="_blank"
@@ -2081,7 +2084,7 @@
                 rel="noopener noreferrer"
                 aria-describedby="new-tab-note"
                 href="https://www.linkedin.com/in/fernandocamargodelbuono/"
-                >Tell me what you’re building</a
+                >Tell me what you're building</a
               >.
             </p>
           </div>
@@ -2096,7 +2099,7 @@
               sizes="(min-width: 1101px) 440px, (min-width: 701px) 64vw, 92vw"
               width="1200"
               height="1633"
-              alt="An isometric drawing of a frame nailed on a wall. An alto saxophone hangs on it, crossed by a computer keyboard, in front of a faint hammer and sickle. Stickers on the frame: “This machine kills fascists”, Woody Guthrie’s sign, with a round “This sax kills fascists” sticker over its corner; Hélio Oiticica’s “Seja marginal, seja herói”, half torn off; “No gods, no masters, no borders”; an ACAB patch; a round “Noise against fascism” sticker with two jack plugs; and, beside it, a round “Antichrist against fascism” sticker."
+              alt="An isometric drawing of a frame nailed on a wall. An alto saxophone hangs on it, crossed by a computer keyboard, in front of a faint hammer and sickle. Stickers on the frame: “This machine kills fascists”, Woody Guthrie's sign, with a round “This sax kills fascists” sticker over its corner; Hélio Oiticica's “Seja marginal, seja herói”, half torn off; “No gods, no masters, no borders”; an ACAB patch; a round “Noise against fascism” sticker with two jack plugs; and, beside it, a round “Antichrist against fascism” sticker."
               fetchpriority="high"
             />
           </figure>
@@ -2331,18 +2334,121 @@
               ><span class="register-cell register-cell-kind"
                 >A React framework</span
               ><span class="register-cell register-cell-line"
-                >React made every component its own plumber. Here product code
-                calls zero hooks. A component is a folder, one concern per file,
-                and each file destructures its inputs. A Vite plugin compiles
-                those parameters into standard hook calls for React Router,
-                TanStack Query, XState, React Hook Form and Redux Toolkit. A
-                TypeScript language-service plugin types every injected
-                argument, and a stray hook fails the check. The build owns query
-                keys, optimistic updates, rollback and pending flags. Workflows
-                are statecharts, tested without a DOM. Storybook is generated
-                from the components and their mocks. The showcase has more than
-                70 components and 170 stories, and seeded simulation tests run
-                its production bundle through network faults in real
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/"
+                  ><code>React</code></a
+                >
+                made every component its own plumber. Here product code calls
+                zero
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/reference/react/hooks"
+                  >hooks</a
+                >. A component is a folder, one concern per file, and each file
+                destructures its inputs. A
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://vite.dev/guide/api-plugin"
+                  ><code>Vite</code> plugin</a
+                >
+                compiles those parameters into standard hook calls for
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://reactrouter.com/"
+                  ><code>React Router</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://tanstack.com/query/latest"
+                  ><code>TanStack Query</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://stately.ai/docs/xstate"
+                  ><code>XState</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react-hook-form.com/"
+                  ><code>React Hook Form</code></a
+                >
+                and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://redux.js.org/toolkit/"
+                  ><code>Redux Toolkit</code></a
+                >. A
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"
+                  ><code>TypeScript</code> language-service plugin</a
+                >
+                types every injected argument, and a stray hook fails the check.
+                The build owns
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://tanstack.com/query/latest/docs/framework/react/guides/query-keys"
+                  >query keys</a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates"
+                  >optimistic updates</a
+                >, rollback and pending flags. Workflows are
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://doi.org/10.1016/0167-6423(87)90035-9"
+                  >statecharts</a
+                >, tested without a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://dom.spec.whatwg.org/"
+                  >DOM</a
+                >.
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://fernandocamargo.github.io/framework-demo/storybook/"
+                  ><code>Storybook</code></a
+                >
+                is generated from the components and their mocks. The showcase
+                has more than 70 components and 170 stories, and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://apple.github.io/foundationdb/testing.html"
+                  >seeded simulation tests</a
+                >
+                run its production bundle through network faults in real
                 browsers.</span
               ><span class="register-cell register-cell-links"
                 ><a
@@ -2390,17 +2496,99 @@
               ><span class="register-cell register-cell-kind"
                 >A Go framework</span
               ><span class="register-cell register-cell-line"
-                >In many Go services, the transaction boundary is a code-review
-                habit. Here it is a type, and remote I/O inside a transaction
-                fails the build. A feature is a typed contract: an HTTP
-                endpoint, a saga, a consumer, a projection, a schedule or a
-                durable flow. Dispatch is generated as direct calls, not
-                reflection. The runtime owns compensation, the transactional
-                outbox, idempotency keys, dead letters, circuit breakers,
-                serializable retries and forced row-level security per tenant.
-                Integration tests SIGKILL the process before and after the
-                commit, on a real PostgreSQL 17. The showcase is one
-                multi-tenant service: 229 features, more than 80 tables.</span
+                >In many
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://go.dev/"
+                  ><code>Go</code></a
+                >
+                services, the transaction boundary is a code-review habit. Here
+                it is a type, and remote I/O inside a transaction fails the
+                build. A feature is a typed contract: an HTTP endpoint, a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://doi.org/10.1145/38714.38742"
+                  >saga</a
+                >, a consumer, a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://martinfowler.com/eaaDev/EventSourcing.html"
+                  >projection</a
+                >, a schedule or a durable flow. Dispatch is generated as direct
+                calls, not
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://go.dev/blog/laws-of-reflection"
+                  >reflection</a
+                >. The runtime owns compensation, the
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://microservices.io/patterns/data/transactional-outbox.html"
+                  >transactional outbox</a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/"
+                  >idempotency keys</a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html"
+                  >dead letters</a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://martinfowler.com/bliki/CircuitBreaker.html"
+                  >circuit breakers</a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.postgresql.org/docs/17/transaction-iso.html"
+                  >serializable</a
+                >
+                retries and forced
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.postgresql.org/docs/17/ddl-rowsecurity.html"
+                  >row-level security</a
+                >
+                per tenant. Integration tests
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://man7.org/linux/man-pages/man7/signal.7.html"
+                  ><code>SIGKILL</code></a
+                >
+                the process before and after the commit, on a real
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.postgresql.org/docs/17/index.html"
+                  ><code>PostgreSQL 17</code></a
+                >. The showcase is one multi-tenant service: 229 features, more
+                than 80 tables.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2440,17 +2628,84 @@
               ><span class="register-cell register-cell-kind"
                 >A forms library</span
               ><span class="register-cell register-cell-line"
-                >React Hook Form 8, still in beta, as compile-time macros. The
-                schema gives one typed handle per field, and the build lowers it
-                to register, Controller, useFieldArray or an isolated Watch.
-                Zero runtime, with source maps, a codemod, and plugins for Vite,
-                Next.js and Babel. Less API surface is less to get wrong: across
-                eight paired examples that pass the same tests, the code that
-                differs is 40% shorter, 29 string field paths become 1, and the
-                control prop is gone. It is also fewer tokens to generate and
-                review, which could make agentic workflows cheaper. I haven’t
-                benchmarked that yet. The library’s maintainer suggested a
-                standalone package, and this is it.</span
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/react-hook-form/react-hook-form"
+                  ><code>React Hook Form</code> 8</a
+                >, still in beta, as compile-time macros. The schema gives one
+                typed handle per field, and the build lowers it to
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react-hook-form.com/docs/useform/register"
+                  ><code>register</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react-hook-form.com/docs/usecontroller/controller"
+                  ><code>Controller</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react-hook-form.com/docs/usefieldarray"
+                  ><code>useFieldArray</code></a
+                >
+                or an isolated
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react-hook-form.com/docs/usewatch/watch"
+                  ><code>Watch</code></a
+                >. Zero runtime, with
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://tc39.es/ecma426/"
+                  >source maps</a
+                >, a codemod, and plugins for
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://vite.dev/"
+                  ><code>Vite</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://nextjs.org/"
+                  ><code>Next.js</code></a
+                >
+                and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://babeljs.io/"
+                  ><code>Babel</code></a
+                >. Less API surface is less to get wrong: across eight paired
+                examples that pass the same tests, the code that differs is 40%
+                shorter, 29 string field paths become 1, and the
+                <code>control</code> prop is gone. It is also fewer tokens to
+                generate and review, which could make agentic workflows cheaper.
+                I haven't benchmarked that yet. The library's maintainer
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/react-hook-form/react-hook-form/pull/14229#issuecomment-8060991772"
+                  >suggested a standalone package</a
+                >, and this is it.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2490,11 +2745,30 @@
               ><span class="register-cell register-cell-kind"
                 >A styling library</span
               ><span class="register-cell register-cell-line"
-                >CSS-in-JS fakes isolation with hashed class names. The browser
-                has shipped the real thing for years. Each component gets a
-                shadow root, and a skin is a stylesheet that loads only when
-                someone picks it. Change the skin and the markup never notices.
-                On npm. death-by-a-thousand-cuts later took a plainer
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://speakerdeck.com/vjeux/react-css-in-js"
+                  ><code>CSS-in-JS</code></a
+                >
+                fakes isolation with hashed class names. The browser has shipped
+                the real thing for years. Each component gets a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot"
+                  >shadow root</a
+                >, and a skin is a stylesheet that loads only when someone picks
+                it. Change the skin and the markup never notices. On
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.npmjs.com/package/@everything-dies/flesh-cage"
+                  >npm</a
+                >. <code>death-by-a-thousand-cuts</code> later took a plainer
                 road.</span
               ><span class="register-cell register-cell-links"
                 ><a
@@ -2519,13 +2793,36 @@
                   ></strong
                 ></span
               ><span class="register-cell register-cell-kind"
-                >A project, early</span
+                >A test runner, early</span
               ><span class="register-cell register-cell-line"
-                >Whoever knows the rule can’t read the test, and whoever writes
-                the test doesn’t know the rule. Here the people who own the rule
-                write it in plain Markdown, and that file is meant to be the
-                test. Today it parses the file and traces every statement to its
-                source. Running it is still on the bench.</span
+                >An end-to-end test runner based on natural human language, like
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://cucumber.io/"
+                  ><code>Cucumber</code></a
+                >
+                and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://cucumber.io/docs/gherkin/"
+                  ><code>Gherkin</code></a
+                >
+                on asteroids. Whoever knows the rule can't read the test, and
+                whoever writes the test doesn't know the rule. Here the people
+                who own the rule write it in plain
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://commonmark.org/"
+                  ><code>Markdown</code></a
+                >, and that file is meant to be the test. Today it parses the
+                file and traces every statement to its source. Running it is
+                still on the bench.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2574,15 +2871,53 @@
               ><span class="register-cell register-cell-kind"
                 >A macro for forms</span
               ><span class="register-cell register-cell-line"
-                >A controlled Formik field repeats the same six props: id, name,
-                value, onChange, error and ref. This Babel macro writes them at
-                compile time. Take email from useForm and put field={email} on
-                the input. The macro follows that binding through the scope,
-                finds the JSX element that uses it, and injects all six, with a
-                memoized onChange and an id hashed from the file path. The
+                >A controlled
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://formik.org/"
+                  ><code>Formik</code></a
+                >
+                field repeats the same six props: <code>id</code>,
+                <code>name</code>, <code>value</code>, <code>onChange</code>,
+                <code>error</code> and <code>ref</code>. This
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/kentcdodds/babel-plugin-macros"
+                  ><code>Babel</code> macro</a
+                >
+                writes them at compile time. Take <code>email</code> from
+                <code>useForm</code> and put <code>field={email}</code> on the
+                input. The macro follows that binding through the scope, finds
+                the
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/learn/writing-markup-with-jsx"
+                  ><code>JSX</code></a
+                >
+                element that uses it, and injects all six, with a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/reference/react/useCallback"
+                  >memoized</a
+                >
+                <code>onChange</code> and an id hashed from the file path. The
                 submit shows the errors, scrolls to the first one and focuses
                 it. The React framework above now does that job for
-                react-hook-form.</span
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react-hook-form.com/"
+                  ><code>react-hook-form</code></a
+                >.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2610,8 +2945,29 @@
               ><span class="register-cell register-cell-kind"
                 >A React component</span
               ><span class="register-cell register-cell-line"
-                >The principle of dry-in-react, applied to a currency component.
-                Use it whole: a number, an ISO 4217 code, and Intl.NumberFormat
+                >The principle of
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/fernandocamargo/dry-in-react"
+                  ><code>dry-in-react</code></a
+                >, applied to a currency component. Use it whole: a number, an
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html"
+                  >ISO 4217</a
+                >
+                code, and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+                  ><code>Intl.NumberFormat</code></a
+                >
                 does the rest. Or pass a formatter and get every piece: sign,
                 code, symbol and number, each as a string, as an element and as
                 a component. Six formatters come with it. One tags the millions,
@@ -2644,16 +3000,58 @@
               ><span class="register-cell register-cell-kind"
                 >A state library</span
               ><span class="register-cell register-cell-line"
-                >Async state on Redux with no action types and no reducers to
-                write, ten months before Redux Toolkit added createAsyncThunk.
-                An action is a plain function that writes to three lifetimes:
-                persisted in localStorage, session in memory, and volatile,
-                which starts empty each time its component mounts. Every call
-                runs as its own thread, and a hook reads its params, timing,
-                output and error, so no component needs an isLoading flag.
-                takeLatest rejects the answer that a newer call made stale. The
-                name is short for No One Deserves Happiness, a record by The
-                Body.</span
+                >Async state on
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://redux.js.org/"
+                  ><code>Redux</code></a
+                >
+                with no action types and no
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://redux.js.org/tutorials/fundamentals/part-3-state-actions-reducers"
+                  >reducers</a
+                >
+                to write, ten months before
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/reduxjs/redux-toolkit/releases/tag/v1.3.0"
+                  ><code>Redux Toolkit</code> added
+                  <code>createAsyncThunk</code></a
+                >. An action is a plain function that writes to three lifetimes:
+                persisted in
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+                  ><code>localStorage</code></a
+                >, session in memory, and volatile, which starts empty each time
+                its component mounts. Every call runs as its own thread, and a
+                hook reads its params, timing, output and error, so no component
+                needs an <code>isLoading</code> flag.
+                <code>takeLatest</code> rejects the answer that a newer call
+                made stale. The name is short for
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.thrilljockey.com/products/no-one-deserves-happiness"
+                  >No One Deserves Happiness</a
+                >, a record by
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://en.wikipedia.org/wiki/The_Body_(band)"
+                  >The Body</a
+                >.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2683,14 +3081,35 @@
               ><span class="register-cell register-cell-line"
                 >Composition over configuration, with two modes and nothing in
                 between. A component exposes its whole capability from day zero.
-                Use it whole, and you get its default. Or pass a render prop and
-                get it pulverized into meaningful pieces, here Button, track and
-                style, to compose as you want. The provider assumes nothing
-                about why or how you will customize it, so the next case never
-                needs a new prop. Both ends get simpler, because each one
-                handles only what is its own. Written as a counter-argument to
-                Swizec Teller’s “DRY is a footgun”: DRY never bloated a
-                component. Configuration did.</span
+                Use it whole, and you get its default. Or pass a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://legacy.reactjs.org/docs/render-props.html"
+                  >render prop</a
+                >
+                and get it pulverized into meaningful pieces, here
+                <code>Button</code>, <code>track</code> and <code>style</code>,
+                to compose as you want. The provider assumes nothing about why
+                or how you will customize it, so the next case never needs a new
+                prop. Both ends get simpler, because each one handles only what
+                is its own. Written as a counter-argument to Swizec Teller's
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://swizec.com/blog/dry-is-a-footgun-remember-to-yagni/"
+                  >“DRY is a footgun”</a
+                >:
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+                  >DRY</a
+                >
+                never bloated a component. Configuration did.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2731,13 +3150,42 @@
                 ></span
               ><span class="register-cell register-cell-kind">A gist</span
               ><span class="register-cell register-cell-line"
-                >React has no named slots, so this modal builds them. A render
-                prop hands the consumer four pieces: Container, Title, Content
-                and Footer. The container then sorts its children by element
-                type, not by position. Write the title last, or write two
-                footers, and each piece still lands in its slot. No titleText
-                prop, no array of footer buttons, and nothing to configure. 79
-                lines, with nothing beyond React and ReactDOM.</span
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/"
+                  ><code>React</code></a
+                >
+                has no
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots"
+                  >named slots</a
+                >, so this modal builds them. A
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://legacy.reactjs.org/docs/render-props.html"
+                  >render prop</a
+                >
+                hands the consumer four pieces: <code>Container</code>,
+                <code>Title</code>, <code>Content</code> and
+                <code>Footer</code>. The container then sorts its children by
+                element type, not by position. Write the title last, or write
+                two footers, and each piece still lands in its slot. No
+                <code>titleText</code> prop, no array of footer buttons, and
+                nothing to configure. 79 lines, with nothing beyond React and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/reference/react-dom"
+                  ><code>ReactDOM</code></a
+                >.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2753,14 +3201,14 @@
         </section>
         <section
           class="stock-6"
-          id="auditioning"
-          aria-labelledby="auditioning-title"
+          id="auditioned"
+          aria-labelledby="auditioned-title"
         >
           <div class="band head">
             <span>§ 4</span><span class="w"></span><span>Sheet 5 of 8</span>
           </div>
           <div class="band lead-in">
-            <h2 class="display" id="auditioning-title">Auditioning</h2>
+            <h2 class="display" id="auditioned-title">Auditioned</h2>
           </div>
           <ul
             class="register-list"
@@ -2785,10 +3233,30 @@
                 ></span
               ><span class="register-cell register-cell-kind">A library</span
               ><span class="register-cell register-cell-line"
-                >A browser’s spell checker knows nothing about an editor’s
-                document. This one reads the document tree: it skips code,
-                switches language on demand, and does the work in a Web
-                Worker.</span
+                >A browser's
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://html.spec.whatwg.org/multipage/interaction.html#spelling-and-grammar-checking"
+                  >spell checker</a
+                >
+                knows nothing about an editor's document. This one reads the
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://prosemirror.net/docs/guide/#doc"
+                  >document tree</a
+                >: it skips code, switches language on demand, and does the work
+                in a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+                  ><code>Web Worker</code></a
+                >.</span
               ><span class="register-cell register-cell-links"
                 ><a
                   target="_blank"
@@ -2816,8 +3284,16 @@
               ><span class="register-cell register-cell-kind">An app</span
               ><span class="register-cell register-cell-line"
                 >I own more records than I can choose from. This picks one at
-                random from a Discogs collection and fills the screen with its
-                cover. It works for any username.</span
+                random from a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.discogs.com/developers"
+                  >Discogs</a
+                >
+                collection and fills the screen with its cover. It works for any
+                username.</span
               ><span class="register-cell register-cell-links"></span>
             </li>
             <li class="register-row">
@@ -2836,8 +3312,22 @@
               ><span class="register-cell register-cell-kind">An app</span
               ><span class="register-cell register-cell-line"
                 >A voice recorder in a browser tab, with no plugin, on the
-                MediaRecorder API. Also one of the first apps I built as folders
-                of small files, a year before React had hooks.</span
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.w3.org/TR/mediastream-recording/"
+                  ><code>MediaRecorder</code></a
+                >
+                API. Also one of the first apps I built as folders of small
+                files, a year before
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://legacy.reactjs.org/blog/2019/02/06/react-v16.8.0.html"
+                  ><code>React</code> had hooks</a
+                >.</span
               ><span class="register-cell register-cell-links"></span>
             </li>
             <li class="register-row">
@@ -2855,9 +3345,69 @@
                 ></span
               ><span class="register-cell register-cell-kind">Client work</span
               ><span class="register-cell register-cell-line"
-                >My first React app in production: a complete checkout on React
-                0.13, Flux and RequireJS, when the safe choice was still jQuery.
-                Client work, published with the client’s permission.</span
+                >The first time I ever tried
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://react.dev/"
+                  ><code>React</code></a
+                >. I read about it, wanted to use it at once and convinced my
+                superior of its potential. We started refactoring the checkout
+                of a massive e-commerce platform that was built the
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://jquery.com/"
+                  ><code>jQuery</code></a
+                >
+                way, and it went to production.
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://legacy.reactjs.org/blog/2015/03/10/react-v0.13.html"
+                  ><code>React</code> 0.13</a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://legacy.reactjs.org/blog/2016/07/13/mixins-considered-harmful.html"
+                  ><code>mixins</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://facebookarchive.github.io/flux/"
+                  ><code>Flux</code></a
+                >,
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://requirejs.org/"
+                  ><code>RequireJS</code></a
+                >: crazy times. Some <code>jQuery</code> still crosses the app,
+                for
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/RobinHerbots/Inputmask"
+                  >input masks</a
+                >
+                and
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/qTip2/qTip2"
+                  >tooltips</a
+                >, because some UI libraries had no React version yet. Client
+                work, published with the client's permission.</span
               ><span class="register-cell register-cell-links"></span>
             </li>
           </ul>
@@ -2877,7 +3427,7 @@
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/670">StaysUp/agentbus #670</a></strong></span><span class="register-cell register-cell-kind">Open, 2 reviews</span><span class="register-cell register-cell-line">Use route metadata for paging hints</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/668">StaysUp/agentbus #668</a></strong></span><span class="register-cell register-cell-kind">Open, 2 reviews</span><span class="register-cell register-cell-line">Correct tool counts in agent test reports</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/667">StaysUp/agentbus #667</a></strong></span><span class="register-cell register-cell-kind">Open, 1 review</span><span class="register-cell register-cell-line">Validate required query parameters in apps</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li></ul>
-<div class="band register-empty"><p>Pull requests on other people’s projects. Checked 30 Dec, 22:55.</p></div><!-- /live:pulls -->
+<div class="band register-empty"><p>Pull requests on other people's projects. Checked 31 Dec, 03:40.</p></div><!-- /live:pulls -->
         </section>
         <section
           class="stock-9"
@@ -2891,14 +3441,14 @@
             <h2 class="display" id="listening-title">Listening</h2>
           </div>
           <!-- live:listening --><div class="band register-empty"><p>Lately</p></div>
-<ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, 3fr) minmax(0, 3fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0ZuJUoiKtgolfQdfyZ4WBX">Illuminations</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3dGPvXs2gnNuw2RkIQKPqR">Ancient Infinity Orchestra</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/5CoFVte50DP2dAMp5F18mV">It&#39;s Always About Liberation</a></span></li>
+<ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, 3fr) minmax(0, 3fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/5bLW0GODoAzRiHq5WiUicz">your library of stories</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/2uLpVbAkBXyQm0h2VcbQcB">hey there, sailor</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/47P8tnAPTaPF71K9tOU82w">he was last seen climbing mount ego</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0eMsEy5R8XobQfZrFag9lX">goddamn it, jessie</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/3vTmz3P6CC8laD1auCXdrW">this one´s for you and you know it</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0ZuJUoiKtgolfQdfyZ4WBX">Illuminations</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3dGPvXs2gnNuw2RkIQKPqR">Ancient Infinity Orchestra</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/5CoFVte50DP2dAMp5F18mV">It&#39;s Always About Liberation</a></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/63MhhhjcgYVNiVDLYwhokI">Get Some Rest</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3TR2eEGzLPwTkCIcMXW01J">Ezra Feinberg</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/38MKhZmMRHAZRz8LqtKIBw">Mary Lattimore</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/1cUsfDaLr0anAeEds3t1p5">Soft Power</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/5vcONWuIIFxlWy8nnKrunw">Nunca</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5gdvIKIFREcJmy3LV6yhBh">Suso Saiz</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1FTn5osUbCr8n7WgYmbK5m">Suzanne Kraft</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6OQwiuvocNlEp7D9nIBOjj">Between No Things</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/2rNIhZERSixtz0gfUa01M1">Truncate</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5EkOHfxgVoxfKQu1b89W7C">Rachel Kitchlew</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1GliBW2AkFjOngDIpVCYpd">SFJ</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/6zclVXoEfp3nFq4dOgqgOX">Alexis Taylor</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/7ExeVJhe1xFgmfbrag2v0u">SHOLTO</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1z6qmzbLveW989mKinmUXt">David Bardon</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/2QOxC5ptGncF1iJB68DvMA">Flirty Ghost</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0roqQPvhcyDAs8qPIVN3Jn">Movement 7</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/2AR42Ur9PcchQDtEdwkv4L">Floating Points</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3JLUCojZaHrX2LaUkSj7Ud">Pharoah Sanders</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5yxyJsFanEAuwSM5kOuZKc">London Symphony Orchestra</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/4pDYkOvRt8GA6PxpVaHnLC">Promises</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0jCJ5h4Z5nXPqHTeI4N5XY">Executive Life</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3AaY5O1qS0tcNPHwwMwplt">Jeff Parker</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6e70CJcMtKNNsgp7IK15qe">The New Breed</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/028Qr2X2BmrTSg5KBEUan7">freckled lips</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5q1xfhtnF5tecU3shHmfOp">one-four</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/3hK1BCWqutT984jVEJ3sel">freckled lips</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/3ma6yPrXsSbbQlJjyh8bgK">I Could See the Smallest Things</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/06BsriLouCsm19PPRownfn">Memotone</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6vuT0RJQfN0heqLLdwfBzh">smallest things</a></span></li></ul>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/5vcONWuIIFxlWy8nnKrunw">Nunca</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5gdvIKIFREcJmy3LV6yhBh">Suso Saiz</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1FTn5osUbCr8n7WgYmbK5m">Suzanne Kraft</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6OQwiuvocNlEp7D9nIBOjj">Between No Things</a></span></li></ul>
 <div class="band register-empty"><p>Most played, last four weeks</p></div>
 <ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, min(19%, 21ch)) minmax(0, 5fr) minmax(0, 1fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/06BsriLouCsm19PPRownfn">Memotone</a></strong></span><span class="register-cell register-cell-kind">No. 1</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1VFYpTpgmp7ANXqok2dTg3">The Body</a></strong></span><span class="register-cell register-cell-kind">No. 2</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
@@ -2908,7 +3458,7 @@
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/0zaBzr5USmSBydznoxpsyO">Lail &amp; Lomar</a></strong></span><span class="register-cell register-cell-kind">No. 6</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5BPmokvgi18I0XyI0sK0Rq">Barba Negra</a></strong></span><span class="register-cell register-cell-kind">No. 7</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5UezsklPScipW64XJm7qql">Merzbow</a></strong></span><span class="register-cell register-cell-kind">No. 8</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li></ul>
-<div class="band register-empty listening-credit"><p>Data from <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com"><img class="listening-logo" src="spotify-logo.svg" alt="Spotify" width="80" height="22"></a>. Checked 30 Dec, 22:55.</p></div><!-- /live:listening -->
+<div class="band register-empty listening-credit"><p>Data from <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com"><img class="listening-logo" src="spotify-logo.svg" alt="Spotify" width="80" height="22"></a>. Checked 31 Dec, 03:40.</p></div><!-- /live:listening -->
         </section>
         <section class="stock-10" id="reading" aria-labelledby="reading-title">
           <div class="band head">
@@ -2919,12 +3469,12 @@
           </div>
           <!-- live:reading --><ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, min(19%, 21ch)) minmax(0, 5fr) minmax(0, 1fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://en.algorithmica.org/hpc/">Algorithms for Modern Hardware - Algorithmica</a></strong></span><span class="register-cell register-cell-kind">en.algorithmica.org</span><span class="register-cell register-cell-line">This is an upcoming high performance computing book titled “Algorithms for Modern Hardware” by Sergey Slotin.</span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://www.letta.com/blog/studying-swarm-architectures/">Studying Swarm Architectures</a></strong></span><span class="register-cell register-cell-kind">letta.com</span><span class="register-cell register-cell-line">We compare swarm architectures on long-horizon tasks, showing that peer-to-peer collaboration outperforms hierarchical control.</span><span class="register-cell register-cell-links"></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://jax-ml.github.io/scaling-book/">How to Scale Your Model</a></strong></span><span class="register-cell register-cell-kind">jax-ml.github.io</span><span class="register-cell register-cell-line">Training LLMs often feels like alchemy, but understanding and optimizing the performance of your models doesn’t have to.</span><span class="register-cell register-cell-links"></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://jax-ml.github.io/scaling-book/">How to Scale Your Model</a></strong></span><span class="register-cell register-cell-kind">jax-ml.github.io</span><span class="register-cell register-cell-line">Training LLMs often feels like alchemy, but understanding and optimizing the performance of your models doesn&#39;t have to.</span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://thesephist.com/posts/loglines/">Loglines and the notational interface | thesephist.com</a></strong></span><span class="register-cell register-cell-kind">thesephist.com</span><span class="register-cell register-cell-line">In this work, I propose a user interface primitive I call loglines, which lets users understand and work with time at many different scales…</span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://wonjae.kim/posts/2026/Speak-Concisely-Write-Verbosely/">Speak Concisely, Write Verbosely</a></strong></span><span class="register-cell register-cell-kind">wonjae.kim</span><span class="register-cell register-cell-line">Why speech stays concise while writing shifts toward context-rich prose and Interactive Reading once LLM agents read alongside humans.</span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://font.io/blog/bizarre-font-uses">Bizarre font uses: fonts that think and bite back, font.io</a></strong></span><span class="register-cell register-cell-kind">font.io</span><span class="register-cell register-cell-line">A font is supposed to be a box of letter pictures.</span><span class="register-cell register-cell-links"></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://colinhacks.com/essays/typescript-content-mappers">TypeScript’s new Content Mapper API is a big deal</a></strong></span><span class="register-cell register-cell-kind">colinhacks.com</span><span class="register-cell register-cell-line">TypeScript 7.1 adds Content Mappers, a first-party plugin system built directly into tsc for typing non-TS files like SQL, CSS Modules…</span><span class="register-cell register-cell-links"></span></li></ul>
-<div class="band register-empty"><p>From the channel <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://www.are.na/fernando-camargo-del-buono/deusmorto">deusmorto</a> on Are.na. Checked 30 Dec, 22:55.</p></div><!-- /live:reading -->
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://colinhacks.com/essays/typescript-content-mappers">TypeScript&#39;s new Content Mapper API is a big deal</a></strong></span><span class="register-cell register-cell-kind">colinhacks.com</span><span class="register-cell register-cell-line">TypeScript 7.1 adds Content Mappers, a first-party plugin system built directly into tsc for typing non-TS files like SQL, CSS Modules…</span><span class="register-cell register-cell-links"></span></li></ul>
+<div class="band register-empty"><p>From the channel <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://www.are.na/fernando-camargo-del-buono/deusmorto">deusmorto</a> on Are.na. Checked 31 Dec, 03:40.</p></div><!-- /live:reading -->
         </section>
       </main>
       <div class="band ruler" aria-hidden="true"></div>
@@ -2978,7 +3528,7 @@
                   >This machine kills fascists</a
                 ></span
               ><span
-                >Woody Guthrie. The sign on his guitar, lettered on the emblem’s
+                >Woody Guthrie. The sign on his guitar, lettered on the emblem's
                 card.</span
               >
             </li>
@@ -2992,7 +3542,7 @@
                   >Seja marginal, seja herói</a
                 ></span
               ><span
-                >Hélio Oiticica, 1968. The work, printed on the emblem’s torn
+                >Hélio Oiticica, 1968. The work, printed on the emblem's torn
                 sticker.</span
               >
             </li>
@@ -3007,7 +3557,7 @@
                 ></span
               ><span
                 >Utech Records. The round sticker over the corner of the
-                emblem’s card. Buy one from Utech Records, and support the
+                emblem's card. Buy one from Utech Records, and support the
                 label.</span
               >
             </li>
@@ -3022,7 +3572,7 @@
                 ></span
               ><span
                 >Noise Against Fascism. Its logo, printed as a round sticker on
-                the emblem’s frame.</span
+                the emblem's frame.</span
               >
             </li>
             <li>
@@ -3051,7 +3601,7 @@
                 ></span
               ><span
                 >Alerta Antifascista Records. The round sticker beside Noise
-                Against Fascism. The design comes from the label’s merch.</span
+                Against Fascism. The design comes from the label's merch.</span
               >
             </li>
           </ol>
@@ -3066,13 +3616,115 @@
                 target="_blank"
                 rel="me noopener noreferrer"
                 aria-describedby="new-tab-note"
+                href="https://github.com/fernandocamargo"
+                aria-label="GitHub"
+                title="GitHub"
+                ><img
+                  src="logos/github.svg"
+                  alt=""
+                  width="33"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-describedby="new-tab-note"
+                href="https://mastodon.social/@deusmorto"
+                aria-label="Mastodon"
+                title="Mastodon"
+                ><img
+                  src="logos/mastodon.svg"
+                  alt=""
+                  width="30"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-describedby="new-tab-note"
+                href="https://x.com/freakcamargo"
+                aria-label="X"
+                title="X"
+                ><img
+                  src="logos/x.png"
+                  alt=""
+                  width="31"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-describedby="new-tab-note"
+                href="https://www.instagram.com/deusmorto/"
+                aria-label="Instagram"
+                title="Instagram"
+                ><img
+                  src="logos/instagram.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-describedby="new-tab-note"
+                href="https://www.discogs.com/user/pr0n"
+                aria-label="Discogs"
+                title="Discogs"
+                ><img
+                  src="logos/discogs.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-describedby="new-tab-note"
+                href="https://bandcamp.com/deusmorto"
+                aria-label="Bandcamp"
+                title="Bandcamp"
+                ><img
+                  src="logos/bandcamp.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-describedby="new-tab-note"
                 href="https://www.linkedin.com/in/fernandocamargodelbuono/"
                 aria-label="LinkedIn"
                 title="LinkedIn"
                 ><img
                   src="logos/linkedin.png"
                   alt=""
-                  width="35"
+                  width="38"
                   height="32"
                   loading="lazy"
                   decoding="async"

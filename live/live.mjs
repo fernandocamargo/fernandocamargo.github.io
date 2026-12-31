@@ -43,8 +43,13 @@ function replaceHtmlEntity(character) {
   return HTML_ENTITIES[character];
 }
 
+function encodeEntities(value) {
+  return String(value ?? "").replace(/[&<>"']/g, replaceHtmlEntity);
+}
+
+// The page writes the straight apostrophe. In this typeface the curly one reads as a backtick (the owner, L-2550).
 export function escapeHtml(text) {
-  return String(text ?? "").replace(/[&<>"']/g, replaceHtmlEntity);
+  return encodeEntities(String(text ?? "").replaceAll("\u2019", "'"));
 }
 
 function validateExternalUrl(url) {
@@ -52,7 +57,7 @@ function validateExternalUrl(url) {
   if (!/^https?:\/\//i.test(value)) {
     throw new Error(`Expected an HTTP(S) URL: ${value}`);
   }
-  return escapeHtml(value);
+  return encodeEntities(value);
 }
 
 function renderExternalLink(url, innerHtml, ariaLabel) {
@@ -120,7 +125,7 @@ export function renderPulls(pulls, checkedAt) {
   // A repository's full name and its number stay on one line.
   const widths = { name: "minmax(0, min(29%, 40ch))" };
   const listHtml = renderList(["name", "kind", "line", "links"], rowsHtml, widths);
-  const footerHtml = `<div class="band register-empty"><p>Pull requests on other people’s projects. Checked ${escapeHtml(checkedAt)}.</p></div>`;
+  const footerHtml = `<div class="band register-empty"><p>Pull requests on other people's projects. Checked ${escapeHtml(checkedAt)}.</p></div>`;
   return listHtml ? `${listHtml}\n${footerHtml}` : footerHtml;
 }
 
