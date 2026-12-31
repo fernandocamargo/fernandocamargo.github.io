@@ -52,6 +52,11 @@ export function escapeHtml(text) {
   return encodeEntities(String(text ?? "").replaceAll("\u2019", "'"));
 }
 
+// A pull request title writes code between backticks (L-2560). The marks go on after the escape, so a title adds no other markup.
+function renderCodeMarks(html) {
+  return html.replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
 function validateExternalUrl(url) {
   const value = String(url ?? "");
   if (!/^https?:\/\//i.test(value)) {
@@ -114,7 +119,7 @@ function renderPullRow(pull) {
   const cells = {
     name: `<strong>${renderExternalLink(pull.url, escapeHtml(pullHeading))}</strong>`,
     kind: escapeHtml(formatPullKind(pull.state, pull.reviews)),
-    line: escapeHtml(pull.title ?? ""),
+    line: renderCodeMarks(escapeHtml(pull.title ?? "")),
     links: renderExternalLink(projectUrl, "Project", `Project: ${repository}`),
   };
   return renderRowCells(["name", "kind", "line", "links"], cells);

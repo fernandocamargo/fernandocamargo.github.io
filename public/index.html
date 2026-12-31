@@ -1926,6 +1926,22 @@ draws a box around it and does not invert it. */
           border-inline-start: 1px solid var(--ink);
         }
       }
+
+      /* Code in a row (L-2556): a soft box in a deeper tone of its own sheet. Each sheet sets --paper, so the tone follows.
+The border stays when forced colours drop the background. A link keeps its underline, and its hover inverts whole. */
+      .register code {
+        padding: 0 0.3em;
+        font-weight: 400;
+        background: color-mix(in oklab, var(--paper), var(--ink) 7%);
+        border: 1px solid color-mix(in oklab, var(--paper), var(--ink) 20%);
+        border-radius: 5px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      .register a:hover code {
+        background: transparent;
+        border-color: transparent;
+      }
     </style>
   </head>
   <body class="register">
@@ -1933,7 +1949,15 @@ draws a box around it and does not invert it. */
     <div class="sheet">
       <header class="band title-block">
         <div><strong>Fernando Camargo</strong></div>
-        <div>Register</div>
+        <div>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-describedby="new-tab-note"
+            href="https://www.youtube.com/watch?v=-qxa91EwFco"
+            >I am the beast I worship</a
+          >
+        </div>
         <div>Sheet 1 of 8</div>
         <div>
           <a
@@ -2738,6 +2762,75 @@ draws a box around it and does not invert it. */
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-describedby="new-tab-note"
+                    href="https://github.com/everything-dies/this-is-a-test"
+                    >this-is-a-test</a
+                  ></strong
+                ></span
+              ><span class="register-cell register-cell-kind"
+                >A test recorder</span
+              ><span class="register-cell register-cell-line"
+                >Domain experts know which flows matter and why. That knowledge
+                usually dies in a ticket, and a developer rebuilds the test from
+                memory. Here they record the flow in a
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.chrome.com/docs/extensions/reference/api/sidePanel"
+                  ><code>Chrome</code> side panel</a
+                >
+                and stick notes on it: why I did this, this looks wrong, this
+                must never happen. The typed values stay out of the file. The
+                developer turns it into a plain
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://playwright.dev/"
+                  ><code>Playwright</code></a
+                >
+                test, and a drift check says when the app has moved under it. It
+                also reads
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://developer.chrome.com/docs/devtools/recorder"
+                  ><code>Chrome DevTools Recorder</code></a
+                >
+                exports. On
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.npmjs.com/package/@everything-dies/this-is-a-test"
+                  >npm</a
+                >.</span
+              ><span class="register-cell register-cell-links"
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/everything-dies/this-is-a-test"
+                  aria-label="Code: this-is-a-test"
+                  >Code</a
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://github.com/everything-dies/this-is-a-test/releases/tag/v0.2.0"
+                  aria-label="Demo: this-is-a-test"
+                  >Demo</a
+                ></span
+              >
+            </li>
+            <li class="register-row">
+              <span class="register-cell register-cell-name"
+                ><strong
+                  ><a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-describedby="new-tab-note"
                     href="https://github.com/everything-dies/flesh-cage"
                     >flesh-cage</a
                   ></strong
@@ -3201,11 +3294,28 @@ draws a box around it and does not invert it. */
         </section>
         <section
           class="stock-6"
+          id="contributing"
+          aria-labelledby="contributing-title"
+        >
+          <div class="band head">
+            <span>§ 4</span><span class="w"></span><span>Sheet 5 of 8</span>
+          </div>
+          <div class="band lead-in">
+            <h2 class="display" id="contributing-title">Contributing</h2>
+          </div>
+          <!-- live:pulls --><ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 40ch)) minmax(0, min(19%, 21ch)) minmax(0, 5fr) minmax(0, 1fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/react-hook-form/react-hook-form/pull/14248">react-hook-form/react-hook-form #14248</a></strong></span><span class="register-cell register-cell-kind">Merged, 3 reviews</span><span class="register-cell register-cell-line">fix(ErrorMessage): accept TTransformedValues on control prop</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/react-hook-form/react-hook-form" aria-label="Project: react-hook-form/react-hook-form">Project</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/670">StaysUp/agentbus #670</a></strong></span><span class="register-cell register-cell-kind">Open, 2 reviews</span><span class="register-cell register-cell-line">Use route metadata for paging hints</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/668">StaysUp/agentbus #668</a></strong></span><span class="register-cell register-cell-kind">Open, 2 reviews</span><span class="register-cell register-cell-line">Correct tool counts in agent test reports</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/667">StaysUp/agentbus #667</a></strong></span><span class="register-cell register-cell-kind">Open, 1 review</span><span class="register-cell register-cell-line">Validate required query parameters in apps</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li></ul>
+<div class="band register-empty"><p>Pull requests on other people's projects. Checked 31 Dec, 04:02.</p></div><!-- /live:pulls -->
+        </section>
+        <section
+          class="stock-7"
           id="auditioned"
           aria-labelledby="auditioned-title"
         >
           <div class="band head">
-            <span>§ 4</span><span class="w"></span><span>Sheet 5 of 8</span>
+            <span>§ 5</span><span class="w"></span><span>Sheet 6 of 8</span>
           </div>
           <div class="band lead-in">
             <h2 class="display" id="auditioned-title">Auditioned</h2>
@@ -3413,23 +3523,6 @@ draws a box around it and does not invert it. */
           </ul>
         </section>
         <section
-          class="stock-7"
-          id="contributing"
-          aria-labelledby="contributing-title"
-        >
-          <div class="band head">
-            <span>§ 5</span><span class="w"></span><span>Sheet 6 of 8</span>
-          </div>
-          <div class="band lead-in">
-            <h2 class="display" id="contributing-title">Contributing</h2>
-          </div>
-          <!-- live:pulls --><ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 40ch)) minmax(0, min(19%, 21ch)) minmax(0, 5fr) minmax(0, 1fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/react-hook-form/react-hook-form/pull/14248">react-hook-form/react-hook-form #14248</a></strong></span><span class="register-cell register-cell-kind">Merged, 3 reviews</span><span class="register-cell register-cell-line">fix(ErrorMessage): accept TTransformedValues on control prop</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/react-hook-form/react-hook-form" aria-label="Project: react-hook-form/react-hook-form">Project</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/670">StaysUp/agentbus #670</a></strong></span><span class="register-cell register-cell-kind">Open, 2 reviews</span><span class="register-cell register-cell-line">Use route metadata for paging hints</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/668">StaysUp/agentbus #668</a></strong></span><span class="register-cell register-cell-kind">Open, 2 reviews</span><span class="register-cell register-cell-line">Correct tool counts in agent test reports</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus/pull/667">StaysUp/agentbus #667</a></strong></span><span class="register-cell register-cell-kind">Open, 1 review</span><span class="register-cell register-cell-line">Validate required query parameters in apps</span><span class="register-cell register-cell-links"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://github.com/StaysUp/agentbus" aria-label="Project: StaysUp/agentbus">Project</a></span></li></ul>
-<div class="band register-empty"><p>Pull requests on other people's projects. Checked 31 Dec, 03:40.</p></div><!-- /live:pulls -->
-        </section>
-        <section
           class="stock-9"
           id="listening"
           aria-labelledby="listening-title"
@@ -3441,14 +3534,14 @@ draws a box around it and does not invert it. */
             <h2 class="display" id="listening-title">Listening</h2>
           </div>
           <!-- live:listening --><div class="band register-empty"><p>Lately</p></div>
-<ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, 3fr) minmax(0, 3fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/5bLW0GODoAzRiHq5WiUicz">your library of stories</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/2uLpVbAkBXyQm0h2VcbQcB">hey there, sailor</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/47P8tnAPTaPF71K9tOU82w">he was last seen climbing mount ego</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0eMsEy5R8XobQfZrFag9lX">goddamn it, jessie</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, 3fr) minmax(0, 3fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0eMsEy5R8XobQfZrFag9lX">goddamn it, jessie</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/3vTmz3P6CC8laD1auCXdrW">this one´s for you and you know it</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/0ZuJUoiKtgolfQdfyZ4WBX">Illuminations</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3dGPvXs2gnNuw2RkIQKPqR">Ancient Infinity Orchestra</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/5CoFVte50DP2dAMp5F18mV">It&#39;s Always About Liberation</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/63MhhhjcgYVNiVDLYwhokI">Get Some Rest</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/3TR2eEGzLPwTkCIcMXW01J">Ezra Feinberg</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/38MKhZmMRHAZRz8LqtKIBw">Mary Lattimore</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/1cUsfDaLr0anAeEds3t1p5">Soft Power</a></span></li>
-<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/5vcONWuIIFxlWy8nnKrunw">Nunca</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5gdvIKIFREcJmy3LV6yhBh">Suso Saiz</a>, <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1FTn5osUbCr8n7WgYmbK5m">Suzanne Kraft</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6OQwiuvocNlEp7D9nIBOjj">Between No Things</a></span></li></ul>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/1r1Domp5RJg2MSKEbwIVFY">all about bangs</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/4Gt7usqSTnr1Qu6xBi7P3c">buttes-chaumont, paris</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/4lPby8ybDF8VNCWVRIcvvQ">happiness in others</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/5bLW0GODoAzRiHq5WiUicz">your library of stories</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/2uLpVbAkBXyQm0h2VcbQcB">hey there, sailor</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li>
+<li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/track/47P8tnAPTaPF71K9tOU82w">he was last seen climbing mount ego</a></strong></span><span class="register-cell register-cell-artists"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5fSJCdDHQDVwUFZEXiFdBR">TEEN PRIME</a></span><span class="register-cell register-cell-album"><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/album/6IP5IycpiYHWpvcrZrinyd">no. 11</a></span></li></ul>
 <div class="band register-empty"><p>Most played, last four weeks</p></div>
 <ul class="register-list" role="list" style="--register-columns: minmax(0, min(29%, 34ch)) minmax(0, min(19%, 21ch)) minmax(0, 5fr) minmax(0, 1fr)"><li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/06BsriLouCsm19PPRownfn">Memotone</a></strong></span><span class="register-cell register-cell-kind">No. 1</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/1VFYpTpgmp7ANXqok2dTg3">The Body</a></strong></span><span class="register-cell register-cell-kind">No. 2</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
@@ -3458,7 +3551,7 @@ draws a box around it and does not invert it. */
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/0zaBzr5USmSBydznoxpsyO">Lail &amp; Lomar</a></strong></span><span class="register-cell register-cell-kind">No. 6</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5BPmokvgi18I0XyI0sK0Rq">Barba Negra</a></strong></span><span class="register-cell register-cell-kind">No. 7</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com/artist/5UezsklPScipW64XJm7qql">Merzbow</a></strong></span><span class="register-cell register-cell-kind">No. 8</span><span class="register-cell register-cell-line"></span><span class="register-cell register-cell-links"></span></li></ul>
-<div class="band register-empty listening-credit"><p>Data from <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com"><img class="listening-logo" src="spotify-logo.svg" alt="Spotify" width="80" height="22"></a>. Checked 31 Dec, 03:40.</p></div><!-- /live:listening -->
+<div class="band register-empty listening-credit"><p>Data from <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://open.spotify.com"><img class="listening-logo" src="spotify-logo.svg" alt="Spotify" width="80" height="22"></a>. Checked 31 Dec, 04:02.</p></div><!-- /live:listening -->
         </section>
         <section class="stock-10" id="reading" aria-labelledby="reading-title">
           <div class="band head">
@@ -3474,7 +3567,7 @@ draws a box around it and does not invert it. */
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://wonjae.kim/posts/2026/Speak-Concisely-Write-Verbosely/">Speak Concisely, Write Verbosely</a></strong></span><span class="register-cell register-cell-kind">wonjae.kim</span><span class="register-cell register-cell-line">Why speech stays concise while writing shifts toward context-rich prose and Interactive Reading once LLM agents read alongside humans.</span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://font.io/blog/bizarre-font-uses">Bizarre font uses: fonts that think and bite back, font.io</a></strong></span><span class="register-cell register-cell-kind">font.io</span><span class="register-cell register-cell-line">A font is supposed to be a box of letter pictures.</span><span class="register-cell register-cell-links"></span></li>
 <li class="register-row"><span class="register-cell register-cell-name"><strong><a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://colinhacks.com/essays/typescript-content-mappers">TypeScript&#39;s new Content Mapper API is a big deal</a></strong></span><span class="register-cell register-cell-kind">colinhacks.com</span><span class="register-cell register-cell-line">TypeScript 7.1 adds Content Mappers, a first-party plugin system built directly into tsc for typing non-TS files like SQL, CSS Modules…</span><span class="register-cell register-cell-links"></span></li></ul>
-<div class="band register-empty"><p>From the channel <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://www.are.na/fernando-camargo-del-buono/deusmorto">deusmorto</a> on Are.na. Checked 31 Dec, 03:40.</p></div><!-- /live:reading -->
+<div class="band register-empty"><p>From the channel <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" href="https://www.are.na/fernando-camargo-del-buono/deusmorto">deusmorto</a> on Are.na. Checked 31 Dec, 04:02.</p></div><!-- /live:reading -->
         </section>
       </main>
       <div class="band ruler" aria-hidden="true"></div>
@@ -3516,8 +3609,19 @@ draws a box around it and does not invert it. */
               >
             </li>
           </ol>
-          <p class="credits-note">Quoted in the emblem.</p>
+          <p class="credits-note">Quoted in the header and the emblem.</p>
           <ol>
+            <li>
+              <span class="credit-name"
+                ><a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="new-tab-note"
+                  href="https://www.youtube.com/watch?v=-qxa91EwFco"
+                  >Beware</a
+                ></span
+              ><span>Death Grips. the line in the header</span>
+            </li>
             <li>
               <span class="credit-name"
                 ><a
