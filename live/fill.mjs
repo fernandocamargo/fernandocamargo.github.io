@@ -60,7 +60,8 @@ function formatExcludedAccount(account) {
   return `-user:${account}`;
 }
 
-function buildPullSearchQuery(pullsConfig, environment) {
+// His public work on other people's projects: pull requests, and issues since the day that the config names.
+function buildSearchQuery(pullsConfig, environment, qualifiers) {
   const author = pullsConfig?.author;
   if (!author) {
     throw new Error("Missing pull request author in configuration");
@@ -71,7 +72,7 @@ function buildPullSearchQuery(pullsConfig, environment) {
       ...parseCommaSeparatedList(environment?.BLOCKED_OWNERS),
     ]),
   ];
-  return [`author:${author}`, "type:pr", ...excludedAccounts.map(formatExcludedAccount)].join(" ");
+  return [`author:${author}`, ...qualifiers, "is:public", ...excludedAccounts.map(formatExcludedAccount)].join(" ");
 }
 
 function buildGitHubHeaders(environment) {
@@ -107,11 +108,11 @@ function extractRepositoryName(item) {
   if (apiMatch) {
     return apiMatch[1];
   }
-  const webMatch = /github\.com\/([^/]+\/[^/]+)\/pull\//.exec(String(item?.html_url ?? item?.url ?? ""));
+  const webMatch = /github\.com\/([^/]+\/[^/]+)\/(?:pull|issues)\//.exec(String(item?.html_url ?? item?.url ?? ""));
   if (webMatch) {
     return webMatch[1];
   }
-  throw new Error(`Cannot determine repository name for pull request #${item?.number ?? "unknown"}`);
+  throw new Error(`Cannot determine repository name for #${item?.number ?? "unknown"}`);
 }
 
 function resolvePullState(item) {
@@ -129,46 +130,86 @@ function isOpenOrMerged(item) {
   return resolvePullState(item) !== "closed";
 }
 
-async function fetchPullRequests({ pullsConfig, environment, fetchImplementation }) {
-  const query = buildPullSearchQuery(pullsConfig, environment);
+// An issue that closed as not planned or as a duplicate does not go on the page.
+function isKeptIssue(item) {
+  return !item?.pull_request && !["not_planned", "duplicate"].includes(item?.state_reason);
+}
+
+async function searchGitHub({ query, description, headers, fetchImplementation }) {
   const searchParameters = new URLSearchParams({
     q: query,
     sort: "created",
     order: "desc",
     per_page: "30",
   });
-  const headers = buildGitHubHeaders(environment);
   const searchResponse = await fetchImplementation(
     `https://api.github.com/search/issues?${searchParameters.toString()}`,
     { headers },
   );
-  const searchPayload = await readJsonResponse(searchResponse, "GitHub pull request search");
-  const found = Array.isArray(searchPayload?.items) ? searchPayload.items : [];
-  const items = found.filter(isOpenOrMerged).slice(0, 10);
+  const searchPayload = await readJsonResponse(searchResponse, description);
+  return Array.isArray(searchPayload?.items) ? searchPayload.items : [];
+}
+
+function summarizeItem(item) {
+  return {
+    repository: extractRepositoryName(item),
+    number: item.number,
+    title: item.title ?? "",
+    url: item.html_url ?? item.url,
+    createdAt: item.created_at ?? "",
+  };
+}
+
+async function fetchPullRequests({ pullsConfig, environment, headers, fetchImplementation }) {
+  const found = await searchGitHub({
+    query: buildSearchQuery(pullsConfig, environment, ["type:pr"]),
+    description: "GitHub pull request search",
+    headers,
+    fetchImplementation,
+  });
   const pulls = [];
-  for (const item of items) {
-    const repository = extractRepositoryName(item);
+  for (const item of found.filter(isOpenOrMerged).slice(0, 10)) {
+    const summary = summarizeItem(item);
     const reviewsResponse = await fetchImplementation(
-      `https://api.github.com/repos/${repository}/pulls/${item.number}/reviews`,
+      `https://api.github.com/repos/${summary.repository}/pulls/${item.number}/reviews`,
       { headers },
     );
     const reviewsPayload = await readJsonResponse(
       reviewsResponse,
-      `GitHub reviews request for ${repository} #${item.number}`,
+      `GitHub reviews request for ${summary.repository} #${item.number}`,
     );
     if (!Array.isArray(reviewsPayload)) {
-      throw new Error(`Expected array of reviews for ${repository} #${item.number}`);
+      throw new Error(`Expected array of reviews for ${summary.repository} #${item.number}`);
     }
-    pulls.push({
-      repository,
-      number: item.number,
-      title: item.title ?? "",
-      url: item.html_url ?? item.url,
-      state: resolvePullState(item),
-      reviews: reviewsPayload.length,
-    });
+    pulls.push({ ...summary, type: "pull", state: resolvePullState(item), reviews: reviewsPayload.length });
   }
   return pulls;
+}
+
+async function fetchIssues({ pullsConfig, environment, headers, fetchImplementation }) {
+  const since = pullsConfig?.issuesSince;
+  const found = await searchGitHub({
+    query: buildSearchQuery(pullsConfig, environment, ["type:issue", ...(since ? [`created:>=${since}`] : [])]),
+    description: "GitHub issue search",
+    headers,
+    fetchImplementation,
+  });
+  return found
+    .filter(isKeptIssue)
+    .slice(0, 10)
+    .map(function describeIssue(item) {
+      return { ...summarizeItem(item), type: "issue", state: item.state === "open" ? "open" : "closed" };
+    });
+}
+
+// Pull requests and issues in one list, the newest first.
+async function fetchContributions({ pullsConfig, environment, fetchImplementation }) {
+  const request = { pullsConfig, environment, headers: buildGitHubHeaders(environment), fetchImplementation };
+  const pulls = await fetchPullRequests(request);
+  const issues = await fetchIssues(request);
+  return [...pulls, ...issues].toSorted(function newestFirst(first, second) {
+    return second.createdAt.localeCompare(first.createdAt);
+  });
 }
 
 function extractSpotifyArtistIdentifier(artist) {
@@ -332,7 +373,7 @@ async function fillPullsSection({ html, config, environment, fetchImplementation
     return html;
   }
   try {
-    const pulls = await fetchPullRequests({
+    const pulls = await fetchContributions({
       pullsConfig: config?.pulls ?? {},
       environment,
       fetchImplementation,

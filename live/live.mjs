@@ -24,10 +24,10 @@ const ARTIST_COLUMNS = ["name", "kind", "line", "links"];
 const READING_COLUMNS = ["name", "kind", "line", "links"];
 const MAXIMUM_READING_LINE_LENGTH = 140;
 
-const PULL_STATE_LABELS = {
-  open: "Open",
-  merged: "Merged",
-  closed: "Closed",
+// A row says what it is and how it stands.
+const CONTRIBUTION_LABELS = {
+  pull: { open: "Open pull request", merged: "Merged pull request", closed: "Closed pull request" },
+  issue: { open: "Open issue", closed: "Closed issue" },
 };
 
 const CHECKED_FORMATTER = new Intl.DateTimeFormat("en-GB", {
@@ -98,17 +98,17 @@ function renderRowCells(columns, cells) {
   return `<li class="register-row">${renderedCells}</li>`;
 }
 
-function formatPullKind(state, reviews) {
-  const normalizedState = String(state ?? "").toLowerCase();
-  const stateLabel = PULL_STATE_LABELS[normalizedState];
+function formatPullKind({ type = "pull", state, reviews }) {
+  const stateLabel = CONTRIBUTION_LABELS[type]?.[String(state ?? "").toLowerCase()];
   if (!stateLabel) {
-    throw new Error(`Unknown pull request state "${state}"`);
+    throw new Error(`Unknown ${type} state "${state}"`);
   }
   const reviewCount = Number(reviews ?? 0);
   if (reviewCount <= 0) {
     return stateLabel;
   }
-  const suffix = reviewCount === 1 ? "1 review" : `${reviewCount} reviews`;
+  // The count and its word stay on one line, so a narrow column breaks after the comma.
+  const suffix = reviewCount === 1 ? "1\u00a0review" : `${reviewCount}\u00a0reviews`;
   return `${stateLabel}, ${suffix}`;
 }
 
@@ -118,7 +118,7 @@ function renderPullRow(pull) {
   const projectUrl = pull.repositoryUrl ?? `https://github.com/${repository}`;
   const cells = {
     name: `<strong>${renderExternalLink(pull.url, escapeHtml(pullHeading))}</strong>`,
-    kind: escapeHtml(formatPullKind(pull.state, pull.reviews)),
+    kind: escapeHtml(formatPullKind(pull)),
     line: renderCodeMarks(escapeHtml(pull.title ?? "")),
     links: renderExternalLink(projectUrl, "Project", `Project: ${repository}`),
   };
@@ -128,9 +128,9 @@ function renderPullRow(pull) {
 export function renderPulls(pulls, checkedAt) {
   const rowsHtml = pulls.map(renderPullRow);
   // A repository's full name and its number stay on one line.
-  const widths = { name: "minmax(0, min(29%, 40ch))" };
+  const widths = { name: "minmax(0, min(29%, 40ch))", kind: "minmax(0, min(25%, 31ch))" };
   const listHtml = renderList(["name", "kind", "line", "links"], rowsHtml, widths);
-  const footerHtml = `<div class="band register-empty"><p>Pull requests on other people's projects. Checked ${escapeHtml(checkedAt)}.</p></div>`;
+  const footerHtml = `<div class="band register-empty"><p>Issues and pull requests on other people's projects. Checked ${escapeHtml(checkedAt)}.</p></div>`;
   return listHtml ? `${listHtml}\n${footerHtml}` : footerHtml;
 }
 
